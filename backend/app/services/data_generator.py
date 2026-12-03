@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import random
+import re
 from datetime import datetime, timedelta
 
 
@@ -80,13 +81,17 @@ class DataGenerator:
         species = ["中华哲水蚤","拟哲水蚤","磷虾类","夜光藻","圆筛藻","角毛藻","根管藻","翼足类","水母类"]
         statuses = ["待调查","已调查","已鉴定","已归档"]
         st = random.choice(statuses)
+        density = random.choice(densities)
+        count = re.sub(r"\D", "", density) or "0"
         return {"id": idx, "status": st, "pending": st in ("待调查","已调查"),
                 "abnormal": random.choice([True,False,False]),
                 "调查站点": random.choice(cls.STATION_NAMES),
                 "网具型号": random.choice(["WP2-200μm","Bongo-300μm","Multinet-500μm"]),
                 "采样深度": random.choice(["0-50m","0-100m","0-200m","0-500m"]),
-                "优势物种": random.choice(species), "个体密度": random.choice(densities),
+                "网次": f"第{random.randint(1,2)}网",
+                "优势物种": random.choice(species), "个体计数": count, "个体密度": density,
                 "调查人": random.choice(cls.PEOPLE), "调查日期": cls._random_dt(),
+                "网样核验": "待核验" if st == "待调查" else "检查通过",
                 "备注说明": f"生成#{idx}"}
 
     @classmethod

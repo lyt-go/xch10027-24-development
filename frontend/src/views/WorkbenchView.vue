@@ -174,6 +174,7 @@ const {
   openCreate,
   submitCreate,
   runAction,
+  reload,
 } = useWorkbench(props.moduleKey)
 </script>
 
